@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #110e1b;
+  --bg-surface: #1b1729;
+  --bg-elevated: #26203a;
+  --border-ink: #3b3259;
+
+  --text-primary: #f7f1e3;
+  --text-secondary: #b4abc9;
+
+  --accent-amber: #ff9f1c;
+  --accent-coral: #ff4d8d;
+  --accent-gold: #f4d35e;
+  --accent-cyan: #00e5ff;
+  --accent-mint: #38f2af;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--border-ink);
+
+  --color-alabaster: var(--text-primary);
+  --color-lavender: var(--text-secondary);
+
+  --color-amber-pop: var(--accent-amber);
+  --color-coral-pop: var(--accent-coral);
+  --color-gold-pop: var(--accent-gold);
+  --color-cyan-pop: var(--accent-cyan);
+  --color-mint-pop: var(--accent-mint);
+
+  --font-arcade: var(--next-font-arcade), monospace;
+  --font-sans: var(--next-font-sans), system-ui, sans-serif;
+  --font-mono: var(--next-font-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Retro dot-matrix arcade grid backdrop */
+.bg-retro-grid {
+  background-image:
+    radial-gradient(rgba(0, 229, 255, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 159, 28, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Subtle non-intrusive CRT scanlines */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+}
+
+/* Hard-offset stylistic retro frames */
+.retro-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-ink);
+  box-shadow: 5px 5px 0px #07050c;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.retro-card-cyan {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 5px 5px 0px rgba(0, 229, 255, 0.35);
+}
+
+.retro-card-amber {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent-amber);
+  box-shadow: 5px 5px 0px rgba(255, 159, 28, 0.35);
+}
+
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid currentColor;
+  box-shadow: 4px 4px 0px #07050c;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.retro-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #07050c;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #07050c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .retro-card,
+  .retro-btn {
+    transition: none;
+  }
 }
