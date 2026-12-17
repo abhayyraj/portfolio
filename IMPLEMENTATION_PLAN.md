@@ -16,13 +16,13 @@ This document lives inside the project folder as your step-by-step reference whi
 
 ---
 
-## 2. Color Theory System ("CRT Sunset Arcade")
+## 2. Color Theory System ("Warm Cassette Studio")
 
-Built on a **Split-Complementary harmony** and the **60–30–10 balance rule**:
+Built on a **low-glare Split-Complementary harmony** and the **60–30–10 balance rule** so vibrant retro tones remain effortless on the eyes:
 
-- **60% Dominant Dark Canvas:** CRT Obsidian (`#110E1B`), Cabinet Surface (`#1B1729`), Elevated Panel (`#26203A`), with Warm Alabaster (`#F7F1E3`) and Muted Lavender (`#B4ABC9`) text for crisp contrast without harsh glare.
-- **30% Analogous Warmth:** Arcade Amber (`#FF9F1C`), Synth Coral (`#FF4D8D`), and Retro Gold (`#F4D35E`) for creative highlights and Stage 01 (Video Editing).
-- **10% Complementary Electric Pop:** Electric Cyan (`#00E5FF`) and Phosphor Mint (`#38F2AF`) sitting directly across the color wheel from Amber/Coral for CTAs, active HUD borders, XP progress bars, and Stage 02 (Frontend Development).
+- **60% Dominant Warm Matte Slate:** Espresso-Slate (`#1C1B22`), Dusk Surface (`#25232E`), Cassette Panel (`#2F2C3A`), paired with Warm Parchment (`#EFE9DC`) and Soft Lavender-Grey (`#B9B1C4`) text.
+- **30% Analogous Warm Retro Accents:** Cassette Amber (`#E8A55B`), Dusty Terracotta (`#E57A84`), and Warm Marigold (`#E7C873`) for Stage 01 (Video Editing) and warm creative focus.
+- **10% Calm Complementary Cool Pop:** Retro Seafoam Teal (`#67C7CC`) and Phosphor Sage (`#6FD4A0`) for CTAs, active HUD borders, XP bars, and Stage 02 (Frontend Development).
 
 ---
 
@@ -49,22 +49,31 @@ Built on a **Split-Complementary harmony** and the **60–30–10 balance rule**
 
 ---
 
-### Step 3 — Dedicated Skill Pages (`/video-editing` & `/frontend`) + Google Drive Integration *(Up Next)*
-- **To Build:**
-  - **`src/app/video-editing/page.tsx`**:
-    - Category filters (`All`, `Reels / Shorts`, `YouTube / Long-Form`, `Motion / Edits`, `Commercial`).
-    - Retro CRT monitor cards opening a lazy-loaded Google Drive `/preview` video player modal + "Open in Drive" link.
-    - **Certificates Vault** displaying video editing & technical certificates linked via Google Drive with a lightbox/modal previewer.
-  - **`src/app/frontend/page.tsx`**:
-    - Interactive project showcase cards (tech stack badges, architecture highlights, live demo / repo links) + frontend engineering skills matrix.
-- **Concepts Covered:** Multi-route App Router directories, `'use client'` interactive state (`useState` / `useEffect`), lazy `<iframe>` Drive embeds, accessible modals (`Escape` key + backdrop close).
+### Step 3 — Dedicated Skill Pages (`/video-editing` & `/frontend`) + Google Drive Integration *(Completed)*
+- **Built:**
+  - **`src/components/shared/DrivePreviewModal.tsx`**: Shared `'use client'` modal supporting both Google Drive `/preview` video embeds and PDF/image certificates, with `Escape` key closing, scroll locking, external fallback link, and setup instructions for unlinked sample slots.
+  - **`src/app/video-editing/page.tsx` + `src/components/video/VideoShowcaseClient.tsx`**: Post-production specs, category-filtered video showcase (`Reels / Shorts`, `YouTube / Long-Form`, `Motion / Edits`, `Commercial`), and Google Drive **Certificates Vault**.
+  - **`src/app/frontend/page.tsx` + `src/components/frontend/FrontendShowcaseClient.tsx`**: Frontend capabilities matrix tying in your Amdocs & NIT Agartala foundation plus stack-filtered project cards.
+- **Concepts Learned:** Multi-route App Router directories, `'use client'` interactive state (`useState` / `useEffect`), lazy `<iframe>` Drive embeds, accessible `role="dialog"` modals (`Escape` key + backdrop close).
 
 ---
 
-### Step 4 — Interactive Polish, Retro Micro-FX, SEO & Deployment *(Queued)*
-- **To Build:**
-  - Optional muted-by-default 8-bit Web Audio hover/click synth toggle.
-  - Custom `src/app/not-found.tsx` ("404 // STAGE NOT FOUND — INSERT COIN").
-  - Per-page SEO metadata (`export const metadata`), OpenGraph tags, and retro SVG favicon (`src/app/icon.svg`).
-  - Accessibility & mobile audit, Google Drive sharing permissions guide (*"Anyone with the link → Viewer"*), and Vercel deployment checklist.
-- **Concepts Covered:** Next.js file conventions (`not-found.tsx`, `icon.svg`), Metadata API, Web Audio API in Client Components, and production static/dynamic build verification (`npm run build`).
+### Step 4 — Interactive Polish, Retro Micro-FX, SEO & Deployment *(Completed)*
+- **Built:**
+  - **`src/lib/retroAudio.ts` + `src/components/layout/SoundToggle.tsx`**: Muted-by-default Web Audio 8-bit click & power-on chime toggle wired into `Navbar.tsx` (zero extra audio files).
+  - **`src/app/not-found.tsx`**: Custom retro 404 screen (`"ERROR 404 // UNCHARTED SECTOR"`) with return buttons to `/`, `/video-editing`, and `/frontend`.
+  - **`src/app/icon.svg` + Per-Route `metadata`**: Custom Warm Cassette Studio SVG favicon and `Metadata` exports (`title.template`, OpenGraph tags, keywords) in `layout.tsx`, `video-editing/page.tsx`, and `frontend/page.tsx`.
+  - **Empty-State Guards**: Safe fallbacks for empty filter categories across both skill pages.
+- **Concepts Learned:** Next.js file conventions (`not-found.tsx`, `icon.svg`), Metadata API (`title.template` + `openGraph`), Web Audio API in Client Components, and static/dynamic production verification (`npm run build`).
+
+---
+
+## 4. Go-Live Checklist (Google Drive & Vercel)
+
+1. **Google Drive Links (`src/data/portfolio.ts`):**
+   - For each video and certificate on Google Drive, click **Share → General access → Anyone with the link (Viewer)**.
+   - Paste the share link into `VIDEO_PROJECTS` or `CERTIFICATES` and set `isPlaceholder: false`.
+2. **Frontend Projects (`src/data/portfolio.ts`):**
+   - Replace `fe-02` / `fe-03` sample slots with your own live demo URLs and GitHub repositories, and set `isPlaceholder: false`.
+3. **Deploy to Vercel:**
+   - Push this repo to GitHub, import it in [Vercel](https://vercel.com/new), keep the default Next.js build settings (`npm run build`), and deploy.

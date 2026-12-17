@@ -61,7 +61,7 @@ export function HeroProfile() {
         </div>
 
         {/* Character Card HUD */}
-        <aside className="border-2 border-amber-pop bg-elevated p-5 shadow-[5px_5px_0_#ff9f1c]">
+        <aside className="border-2 border-amber-pop bg-elevated p-5 shadow-[4px_4px_0_rgba(232,165,91,0.28)]">
           <div className="flex items-center justify-between border-b-2 border-ink pb-3">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center border-2 border-gold-pop bg-canvas font-arcade text-sm font-bold text-gold-pop">

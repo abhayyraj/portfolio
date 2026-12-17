@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #110e1b;
-  --bg-surface: #1b1729;
-  --bg-elevated: #26203a;
-  --border-ink: #3b3259;
+  /* 60% Warm Low-Glare Slate Base */
+  --bg-canvas: #1c1b22;
+  --bg-surface: #25232e;
+  --bg-elevated: #2f2c3a;
+  --border-ink: #464156;
+  --shadow-ink: #121117;
 
-  --text-primary: #f7f1e3;
-  --text-secondary: #b4abc9;
+  /* Soft Warm Parchment Typography */
+  --text-primary: #efe9dc;
+  --text-secondary: #b9b1c4;
 
-  --accent-amber: #ff9f1c;
-  --accent-coral: #ff4d8d;
-  --accent-gold: #f4d35e;
-  --accent-cyan: #00e5ff;
-  --accent-mint: #38f2af;
+  /* 30% Analogous Warm Retro Accents */
+  --accent-amber: #e8a55b;
+  --accent-coral: #e57a84;
+  --accent-gold: #e7c873;
+
+  /* 10% Calm Complementary Cool Accents */
+  --accent-cyan: #67c7cc;
+  --accent-mint: #6fd4a0;
 }
 
 @theme inline {
@@ -38,53 +44,54 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Retro dot-matrix arcade grid backdrop */
+/* Softened retro dot-matrix backdrop for comfortable long reading */
 .bg-retro-grid {
   background-image:
-    radial-gradient(rgba(0, 229, 255, 0.14) 1px, transparent 1px),
-    radial-gradient(rgba(255, 159, 28, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+    radial-gradient(rgba(239, 233, 220, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(103, 199, 204, 0.045) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
 }
 
-/* Subtle non-intrusive CRT scanlines */
+/* Whisper-subtle analog scanline texture */
 .crt-scanlines {
   background: repeating-linear-gradient(
     to bottom,
     transparent 0px,
-    transparent 2px,
-    rgba(0, 0, 0, 0.16) 3px,
-    rgba(0, 0, 0, 0.16) 4px
+    transparent 3px,
+    rgba(0, 0, 0, 0.08) 4px,
+    rgba(0, 0, 0, 0.08) 5px
   );
 }
 
-/* Hard-offset stylistic retro frames */
+/* Balanced hard-offset retro frames */
 .retro-card {
   background-color: var(--bg-surface);
   border: 2px solid var(--border-ink);
-  box-shadow: 5px 5px 0px #07050c;
+  box-shadow: 4px 4px 0px var(--shadow-ink);
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
 .retro-card-cyan {
   background-color: var(--bg-surface);
   border: 2px solid var(--accent-cyan);
-  box-shadow: 5px 5px 0px rgba(0, 229, 255, 0.35);
+  box-shadow: 4px 4px 0px rgba(103, 199, 204, 0.24);
 }
 
 .retro-card-amber {
   background-color: var(--bg-surface);
   border: 2px solid var(--accent-amber);
-  box-shadow: 5px 5px 0px rgba(255, 159, 28, 0.35);
+  box-shadow: 4px 4px 0px rgba(232, 165, 91, 0.24);
 }
 
 .retro-btn {
@@ -93,18 +100,18 @@ body {
   justify-content: center;
   gap: 0.5rem;
   border: 2px solid currentColor;
-  box-shadow: 4px 4px 0px #07050c;
+  box-shadow: 3px 3px 0px var(--shadow-ink);
   transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
 .retro-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #07050c;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5px 5px 0px var(--shadow-ink);
 }
 
 .retro-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #07050c;
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 2px 2px 0px var(--shadow-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

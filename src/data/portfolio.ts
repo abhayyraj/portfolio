@@ -49,7 +49,16 @@ export interface VideoProject {
   duration: string;
   role: string;
   tools: string[];
-  driveUrl: string;
+  /** Paste either a YouTube / YouTube Shorts URL OR a Google Drive video URL. */
+  videoUrl?: string;
+  /** Google Drive full-length video link (used for "OPEN IN DRIVE" / "FULL VIDEO"). */
+  driveUrl?: string;
+  /** Optional short highlight clip Google Drive link (played inside the CRT modal). */
+  previewDriveUrl?: string;
+  /** Optional Google Drive thumbnail image link (YouTube Shorts auto-load a thumbnail if omitted). */
+  thumbnailUrl?: string;
+  /** Optional aspect override; YouTube Shorts URLs automatically use portrait 9:16. */
+  aspect?: "landscape" | "portrait";
   summary: string;
   isPlaceholder?: boolean;
 }
@@ -67,12 +76,28 @@ export interface CertificateItem {
 export interface FrontendProject {
   id: string;
   title: string;
+  category: "Next.js / React" | "TypeScript" | "UI / Design Systems";
+  statusTag: "LIVE BUILD" | "COMING SOON" | "FEATURED";
   stack: string[];
   summary: string;
   liveUrl?: string;
   repoUrl?: string;
   highlights: string[];
   isPlaceholder?: boolean;
+}
+
+export interface EditingSkillSpec {
+  name: string;
+  focus: string;
+  levelPercent: number;
+  tools: string[];
+}
+
+export interface FrontendSkillTier {
+  name: string;
+  category: string;
+  levelPercent: number;
+  notes: string;
 }
 
 export const PORTFOLIO_PROFILE = {
@@ -157,7 +182,7 @@ export const SKILL_LEVELS: SkillLevelTrack[] = [
     levelBadge: "CREATIVE TIMELINE",
     title: "Video Editing",
     subtitle:
-      "Edited video showcase, pacing breakdowns, and verified certificates stored via Google Drive links.",
+      "Edited videos, rhythmic pacing cuts, color grading, and verified post-production credentials.",
     rank: "RANK S",
     xpPercent: 88,
     accent: "amber",
@@ -179,64 +204,189 @@ export const SKILL_LEVELS: SkillLevelTrack[] = [
   },
 ];
 
-export const VIDEO_PROJECTS: VideoProject[] = [
+export const EDITING_SPECS: EditingSkillSpec[] = [
   {
-    id: "vid-01",
-    title: "High-Retention Tech Hook Edit (Sample Slot)",
-    category: "Reels / Shorts",
-    duration: "00:48",
-    role: "Lead Editor & Motion Graphics",
-    tools: ["Premiere Pro", "After Effects"],
-    driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_1/view?usp=sharing",
-    summary:
-      "Fast kinetic captions, speed ramps, and layered riser/whoosh SFX engineered for 3-second hook retention.",
-    isPlaceholder: true,
+    name: "Story Pacing & Retention Cuts",
+    focus: "3-second hook framing, J/L cuts, rhythmic B-roll flow, and tight narrative beats.",
+    levelPercent: 90,
+    tools: ["Premiere Pro", "DaVinci Resolve"],
   },
   {
-    id: "vid-02",
-    title: "Mini Documentary Pacing Cut (Sample Slot)",
-    category: "YouTube / Long-Form",
-    duration: "06:15",
-    role: "Story Editor & Colorist",
-    tools: ["DaVinci Resolve", "Fairlight"],
-    driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_2/view?usp=sharing",
-    summary:
-      "Three-act narrative pacing with J/L cuts, warm teal-amber color grade, and subtle ambient score transitions.",
-    isPlaceholder: true,
+    name: "Color Grading & Tone Matching",
+    focus: "Exposure balancing, skin-tone protection, and cohesive warm/cool mood grades.",
+    levelPercent: 84,
+    tools: ["DaVinci Resolve", "Lumetri Color"],
+  },
+  {
+    name: "Sound Design & Audio Polish",
+    focus: "Dialogue cleanup, music ducking, risers, whooshes, and beat-locked SFX layers.",
+    levelPercent: 86,
+    tools: ["Fairlight", "Audition"],
+  },
+  {
+    name: "Kinetic Motion & Captions",
+    focus: "Speed ramps, punch-in zooms, clean typography callouts, and UI screen motion.",
+    levelPercent: 82,
+    tools: ["After Effects", "Keyframes"],
   },
 ];
 
-export const CERTIFICATES: CertificateItem[] = [
+export const VIDEO_PROJECTS: VideoProject[] = [
   {
-    id: "cert-01",
-    title: "Video Editing & Color Grading Certificate (Sample Slot)",
-    issuer: "DaVinci Resolve / Coursera / Udemy",
-    year: "2026",
-    category: "Video Editing",
-    driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_1/view?usp=sharing",
-    isPlaceholder: true,
+    id: "vid-01",
+    title: "Stylistic Lyric Video",
+    category: "YouTube / Long-Form",
+    duration: "03:02",
+    role: "Solo editor",
+    tools: ["Davinci Resolve"],
+    driveUrl: "https://drive.google.com/file/d/1eNOMlJoADZ2W0VEV_oD6tJ2Cc9PnQSaV/view?usp=sharing",
+    previewDriveUrl: "https://drive.google.com/file/d/1tlJ65xzHc8weWS1LWWAlY3sN36CPxpJy/view?usp=sharing",
+    thumbnailUrl: "https://drive.google.com/file/d/1eEJbtEnfwbrwq_2K3rxIF8n3OpnKifI7/view?usp=sharing",
+    summary:
+      "Kinetic captioning with intentional stylistic timings and overlays, color coded for better exposure",
+    isPlaceholder: false,
+  },
+  // Example YouTube Short — uncomment and paste your YouTube Shorts URL into videoUrl:
+  {
+    id: "vid-short-01",
+    title: "Youtube Short Meme edit",
+    category: "Reels / Shorts",
+    duration: "00:26",
+    role: "Solo editor",
+    tools: ["DaVinci Resolve"],
+    videoUrl: "https://youtube.com/shorts/WILjofOABro?si=W5gTiRpaEeuD08w-",
+    summary: "Vertical short-form edit with rhythmic cuts, kinetic captions, and layered SFX.",
+  },
+  // {
+  //   id: "vid-02",
+  //   title: "Mini Documentary Pacing Cut (Sample Slot)",
+  //   category: "YouTube / Long-Form",
+  //   duration: "06:15",
+  //   role: "Story Editor & Colorist",
+  //   tools: ["DaVinci Resolve", "Fairlight"],
+  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_2/view?usp=sharing",
+  //   previewDriveUrl:
+  //     "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_PREVIEW_ID_2/view?usp=sharing",
+  //   thumbnailUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_THUMB_ID_2/view?usp=sharing",
+  //   summary:
+  //     "Three-act narrative pacing with J/L cuts, balanced filmic color grade, and subtle ambient score transitions.",
+  //   isPlaceholder: true,
+  // },
+  // {
+  //   id: "vid-03",
+  //   title: "App Launch & UI Motion Teaser (Sample Slot)",
+  //   category: "Motion / Edits",
+  //   duration: "00:38",
+  //   role: "Motion & Sound Editor",
+  //   tools: ["After Effects", "Premiere Pro"],
+  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_3/view?usp=sharing",
+  //   previewDriveUrl:
+  //     "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_PREVIEW_ID_3/view?usp=sharing",
+  //   thumbnailUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_THUMB_ID_3/view?usp=sharing",
+  //   summary:
+  //     "Rhythmic screen-capture showcase combining smooth camera pans, cursor click SFX, and kinetic typography.",
+  //   isPlaceholder: true,
+  // },
+  // {
+  //   id: "vid-04",
+  //   title: "Desk Gear Spec Commercial (Sample Slot)",
+  //   category: "Commercial",
+  //   duration: "00:30",
+  //   role: "Editor & Colorist",
+  //   tools: ["DaVinci Resolve", "Sound Design"],
+  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_4/view?usp=sharing",
+  //   previewDriveUrl:
+  //     "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_PREVIEW_ID_4/view?usp=sharing",
+  //   thumbnailUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_THUMB_ID_4/view?usp=sharing",
+  //   summary:
+  //     "Tight beat-matched macro cut showcasing product lighting, texture transitions, and punchy percussive audio.",
+  //   isPlaceholder: true,
+  // },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  // Uncomment and paste your Google Drive certificate links when ready:
+  // {
+  //   id: "cert-01",
+  //   title: "Video Editing & Color Grading Certificate",
+  //   issuer: "Course / Platform Name",
+  //   year: "2026",
+  //   category: "Video Editing",
+  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_1/view?usp=sharing",
+  // },
+  // {
+  //   id: "cert-02",
+  //   title: "Motion Graphics & Post-Production",
+  //   issuer: "Issuing Organization",
+  //   year: "2026",
+  //   category: "Video Editing",
+  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_2/view?usp=sharing",
+  // },
+  // {
+  //   id: "cert-03",
+  //   title: "Frontend & Software Engineering Credential",
+  //   issuer: "Platform / Issuer",
+  //   year: "2026",
+  //   category: "Frontend",
+  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_3/view?usp=sharing",
+  // },
+];
+
+export const FRONTEND_SKILLS: FrontendSkillTier[] = [
+  {
+    name: "Next.js (App Router) & React",
+    category: "FRAMEWORK",
+    levelPercent: 88,
+    notes: "Server & Client Components, modular layouts, static prerendering, and smooth client navigation.",
   },
   {
-    id: "cert-02",
-    title: "Modern Frontend Web Development (Sample Slot)",
-    issuer: "Meta / freeCodeCamp",
-    year: "2026",
-    category: "Frontend",
-    driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_2/view?usp=sharing",
-    isPlaceholder: true,
+    name: "TypeScript & Clean Architecture",
+    category: "LANGUAGE",
+    levelPercent: 90,
+    notes: "Backed by 2+ years of production software engineering rigor at Amdocs and ECE fundamentals.",
+  },
+  {
+    name: "Tailwind CSS & Color-Theory UI",
+    category: "STYLING",
+    levelPercent: 86,
+    notes: "Responsive grid systems, accessible contrast palettes, custom theme tokens, and micro-interactions.",
+  },
+  {
+    name: "Debugging, QA & Edge-Case Care",
+    category: "ENGINEERING",
+    levelPercent: 92,
+    notes: "Systematic troubleshooting honed through enterprise software releases and precision data annotation.",
   },
 ];
 
 export const FRONTEND_PROJECTS: FrontendProject[] = [
   {
     id: "fe-01",
-    title: "Retro Arcade Portfolio Engine",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    title: "Warm Cassette Retro Portfolio",
+    category: "Next.js / React",
+    statusTag: "LIVE BUILD",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4"],
     summary:
-      "This multi-stage portfolio featuring a 60-30-10 color-theory palette, modular level tracks, and embedded Google Drive previews.",
-    highlights: ["App Router Architecture", "Zero-CLS Typography", "Accessible Modals"],
-    isPlaceholder: true,
+      "Multi-stage portfolio built with a warm 60-30-10 color-theory palette, video-game level navigation, and embedded media previews.",
+    highlights: [
+      "App Router multi-route architecture",
+      "Self-hosted typography with zero layout shift",
+      "Accessible CRT video & certificate preview modals",
+    ],
+    isPlaceholder: false,
   },
+  // Uncomment and update with your additional live builds and repositories:
+  // {
+  //   id: "fe-02",
+  //   title: "Interactive Dashboard / Web App",
+  //   category: "TypeScript",
+  //   statusTag: "FEATURED",
+  //   stack: ["React", "TypeScript", "REST APIs"],
+  //   summary: "Web application showcasing typed state management and clean UI architecture.",
+  //   liveUrl: "https://example.com",
+  //   repoUrl: "https://github.com/your-username/your-repo",
+  //   highlights: ["Typed State Management", "Responsive Layout", "Clean Component API"],
+  // },
 ];
 
 export const BUILD_PHASES = [
@@ -255,13 +405,13 @@ export const BUILD_PHASES = [
   {
     step: "STEP 03",
     title: "Skill Pages + Google Drive Video & Certificate Vault",
-    status: "UP NEXT" as const,
+    status: "COMPLETED" as const,
     concepts: ["Multi-Route Pages", "'use client' State", "Drive /preview Embeds", "Modals"],
   },
   {
     step: "STEP 04",
     title: "Polish, Optional 8-Bit Audio FX, SEO & Vercel Deploy",
-    status: "QUEUED" as const,
+    status: "COMPLETED" as const,
     concepts: ["Metadata API", "not-found.tsx", "Web Audio API", "Production Build"],
   },
 ];

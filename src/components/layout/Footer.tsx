@@ -7,10 +7,10 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-6">
         <div className="space-y-1">
           <p className="font-arcade text-xs tracking-wider text-gold-pop">
-            {`${PORTFOLIO_PROFILE.name.toUpperCase()} // ARCADE PORTFOLIO ENGINE`}
+            {`${PORTFOLIO_PROFILE.name.toUpperCase()} // PORTFOLIO`}
           </p>
           <p className="font-mono text-xs text-lavender">
-            BUILD STATUS: PHASE 02 OF 04 COMPLETE · NEXT.JS + TYPESCRIPT + TAILWIND
+            SOFTWARE DEVELOPER &amp; VIDEO EDITOR · BUILT WITH NEXT.JS
           </p>
         </div>
 

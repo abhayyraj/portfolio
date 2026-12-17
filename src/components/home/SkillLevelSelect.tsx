@@ -61,8 +61,8 @@ export function SkillLevelSelect() {
         {SKILL_LEVELS.map((level) => {
           const isAmber = level.accent === "amber";
           const cardClasses = isAmber
-            ? "border-amber-pop shadow-[6px_6px_0_rgba(255,159,28,0.4)] hover:shadow-[9px_9px_0_#ff9f1c]"
-            : "border-cyan-pop shadow-[6px_6px_0_rgba(0,229,255,0.4)] hover:shadow-[9px_9px_0_#00e5ff]";
+            ? "border-amber-pop shadow-[5px_5px_0_rgba(232,165,91,0.28)] hover:shadow-[7px_7px_0_rgba(232,165,91,0.45)]"
+            : "border-cyan-pop shadow-[5px_5px_0_rgba(103,199,204,0.28)] hover:shadow-[7px_7px_0_rgba(103,199,204,0.45)]";
           const stagePillClasses = isAmber
             ? "border-amber-pop bg-amber-pop text-canvas"
             : "border-cyan-pop bg-cyan-pop text-canvas";
