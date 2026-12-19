@@ -306,14 +306,14 @@ export const VIDEO_PROJECTS: VideoProject[] = [
 
 export const CERTIFICATES: CertificateItem[] = [
   // Uncomment and paste your Google Drive certificate links when ready:
-  // {
-  //   id: "cert-01",
-  //   title: "Video Editing & Color Grading Certificate",
-  //   issuer: "Course / Platform Name",
-  //   year: "2026",
-  //   category: "Video Editing",
-  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_1/view?usp=sharing",
-  // },
+  {
+    id: "cert-01",
+    title: "DaVinci Resolve Mastery: The Complete Video Editing Bootcamp",
+    issuer: "DaVinci Resolve Mastery: The Complete Video Editing Bootcamp / Udemy",
+    year: "2026",
+    category: "Video Editing",
+    driveUrl: "https://drive.google.com/file/d/1k8C3WU-Xvux2Y1Lggp6vbjUz4Rtm4KUo/view?usp=sharing",
+  },
   // {
   //   id: "cert-02",
   //   title: "Motion Graphics & Post-Production",
