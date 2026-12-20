@@ -309,19 +309,19 @@ export const CERTIFICATES: CertificateItem[] = [
   {
     id: "cert-01",
     title: "DaVinci Resolve Mastery: The Complete Video Editing Bootcamp",
-    issuer: "DaVinci Resolve Mastery: The Complete Video Editing Bootcamp / Udemy",
+    issuer: "Udemy",
     year: "2026",
     category: "Video Editing",
     driveUrl: "https://drive.google.com/file/d/1k8C3WU-Xvux2Y1Lggp6vbjUz4Rtm4KUo/view?usp=sharing",
   },
-  // {
-  //   id: "cert-02",
-  //   title: "Motion Graphics & Post-Production",
-  //   issuer: "Issuing Organization",
-  //   year: "2026",
-  //   category: "Video Editing",
-  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_CERT_ID_2/view?usp=sharing",
-  // },
+  {
+    id: "cert-02",
+    title: "Storytelling Fundamentals",
+    issuer: "Udemy",
+    year: "2026",
+    category: "Video Editing",
+    driveUrl: "https://drive.google.com/file/d/1-d2CZ-kfou0Kl4TNymlSSddXMoRPo67z/view?usp=sharing",
+  },
   // {
   //   id: "cert-03",
   //   title: "Frontend & Software Engineering Credential",
