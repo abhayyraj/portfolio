@@ -257,21 +257,19 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     videoUrl: "https://youtube.com/shorts/WILjofOABro?si=W5gTiRpaEeuD08w-",
     summary: "Vertical short-form edit with rhythmic cuts, kinetic captions, and layered SFX.",
   },
-  // {
-  //   id: "vid-02",
-  //   title: "Mini Documentary Pacing Cut (Sample Slot)",
-  //   category: "YouTube / Long-Form",
-  //   duration: "06:15",
-  //   role: "Story Editor & Colorist",
-  //   tools: ["DaVinci Resolve", "Fairlight"],
-  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_2/view?usp=sharing",
-  //   previewDriveUrl:
-  //     "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_PREVIEW_ID_2/view?usp=sharing",
-  //   thumbnailUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_THUMB_ID_2/view?usp=sharing",
-  //   summary:
-  //     "Three-act narrative pacing with J/L cuts, balanced filmic color grade, and subtle ambient score transitions.",
-  //   isPlaceholder: true,
-  // },
+  {
+    id: "vid-02",
+    title: "Movie Edit",
+    category: "Reels / Shorts",
+    duration: "00:13",
+    role: "Solo editor",
+    tools: ["DaVinci Resolve", "Fairlight"],
+    driveUrl: "https://drive.google.com/file/d/1XbjwgUdUAYdn3pSD6yGa6tgs595p8hHy/view?usp=sharing",
+    thumbnailUrl: "https://drive.google.com/file/d/1OWOERdwuQbCq_kF7CSjkWT-nv22-JEnH/view?usp=sharing",
+    summary:
+      "narrative pacing with J/L cuts, balanced filmic color grade, and subtle ambient score transitions.",
+    isPlaceholder: true,
+  },
   // {
   //   id: "vid-03",
   //   title: "App Launch & UI Motion Teaser (Sample Slot)",
