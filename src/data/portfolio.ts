@@ -233,6 +233,19 @@ export const EDITING_SPECS: EditingSkillSpec[] = [
 
 export const VIDEO_PROJECTS: VideoProject[] = [
   {
+    id: "vid-03",
+    title: "2D Motion Graphics Youtube Intro",
+    category: "Motion / Edits",
+    duration: "00:06",
+    role: "Motion & Sound Editor",
+    tools: ["Davinci Resolve, Fusion"],
+    driveUrl: "https://drive.google.com/file/d/1WMtf3MCKZAudaqLeGqChNGdzqCUFOEhH/view?usp=sharing",
+    thumbnailUrl: "https://drive.google.com/file/d/1eG-pEoe9JC0SFHHIVcyi-R9rQCG8zXVw/view?usp=sharing",
+    summary:
+      "2D Motion Graphics Intro — Kinetic animation synced with custom SFX.",
+    isPlaceholder: false,
+  },
+  {
     id: "vid-01",
     title: "Stylistic Lyric Video",
     category: "YouTube / Long-Form",
@@ -270,21 +283,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       "narrative pacing with J/L cuts, balanced filmic color grade, and subtle ambient score transitions.",
     isPlaceholder: true,
   },
-  // {
-  //   id: "vid-03",
-  //   title: "App Launch & UI Motion Teaser (Sample Slot)",
-  //   category: "Motion / Edits",
-  //   duration: "00:38",
-  //   role: "Motion & Sound Editor",
-  //   tools: ["After Effects", "Premiere Pro"],
-  //   driveUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_FILE_ID_3/view?usp=sharing",
-  //   previewDriveUrl:
-  //     "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_PREVIEW_ID_3/view?usp=sharing",
-  //   thumbnailUrl: "https://drive.google.com/file/d/YOUR_GOOGLE_DRIVE_THUMB_ID_3/view?usp=sharing",
-  //   summary:
-  //     "Rhythmic screen-capture showcase combining smooth camera pans, cursor click SFX, and kinetic typography.",
-  //   isPlaceholder: true,
-  // },
   // {
   //   id: "vid-04",
   //   title: "Desk Gear Spec Commercial (Sample Slot)",
