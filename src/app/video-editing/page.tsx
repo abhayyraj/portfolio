@@ -54,10 +54,13 @@ export default function VideoEditingPage() {
         </div>
       </section>
 
+      {/* Client Interactive Certificates Vault + Edited Videos Gallery */}
+      <VideoShowcaseClient videos={VIDEO_PROJECTS} certificates={CERTIFICATES} />
+
       {/* Editing Craft Specs */}
       <section className="space-y-5">
         <div>
-          <p className="font-arcade text-xs text-coral-pop">{"00 // EDITING TOOLKIT"}</p>
+          <p className="font-arcade text-xs text-coral-pop">{"02 // EDITING TOOLKIT"}</p>
           <h2 className="mt-1 text-2xl font-bold text-alabaster sm:text-3xl">
             Post-Production Capabilities
           </h2>
@@ -93,9 +96,6 @@ export default function VideoEditingPage() {
           ))}
         </div>
       </section>
-
-      {/* Client Interactive Gallery + Certificates Vault */}
-      <VideoShowcaseClient videos={VIDEO_PROJECTS} certificates={CERTIFICATES} />
     </div>
   );
 }

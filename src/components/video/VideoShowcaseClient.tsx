@@ -66,6 +66,112 @@ export function VideoShowcaseClient({
 
   return (
     <div className="space-y-12">
+      {/* Certificates Vault */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="font-arcade text-xs text-mint-pop">
+              {"00 // CREDENTIALS & AWARDS"}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-alabaster sm:text-3xl">
+              Certificates &amp; Credentials
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter certificates by category"
+            className="flex flex-wrap gap-2"
+          >
+            {CERT_CATEGORIES.map((category) => {
+              const isSelected = selectedCertCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedCertCategory(category)}
+                  className={`border-2 px-3 py-1.5 font-arcade text-[10px] transition-colors sm:text-xs ${
+                    isSelected
+                      ? "border-mint-pop bg-mint-pop text-canvas"
+                      : "border-ink bg-surface text-lavender hover:border-mint-pop/70 hover:text-alabaster"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {filteredCertificates.length === 0 ? (
+          <div className="retro-card p-6 font-mono text-sm text-lavender">
+            {certificates.length === 0
+              ? "Certificates are currently being curated and will be added here soon."
+              : "No certificates listed under this category yet."}
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-3">
+            {filteredCertificates.map((cert) => {
+              const hasLiveDrive = Boolean(getDrivePreviewUrl(cert.driveUrl));
+              const viewUrl = getDriveViewUrl(cert.driveUrl);
+
+              return (
+                <article
+                  key={cert.id}
+                  className="retro-card flex flex-col justify-between p-5"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="border border-mint-pop/70 bg-mint-pop/15 px-2 py-0.5 font-arcade text-[10px] text-mint-pop">
+                        {cert.category}
+                      </span>
+                      <span className="font-mono text-xs text-gold-pop">{cert.year}</span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-alabaster sm:text-lg">
+                      {cert.title}
+                    </h3>
+                    <p className="font-mono text-xs text-lavender">{cert.issuer}</p>
+                    <p className="font-mono text-[11px] text-cyan-pop">
+                      {hasLiveDrive ? "● Verified Credential" : "○ Credential Coming Soon"}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-2 border-t border-ink pt-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setModalItem({
+                          kind: "certificate",
+                          title: cert.title,
+                          subtitle: `${cert.issuer} · ${cert.year}`,
+                          driveUrl: cert.driveUrl,
+                        })
+                      }
+                      className="retro-btn bg-elevated px-3 py-1.5 font-arcade text-[11px] text-mint-pop"
+                    >
+                      ◈ VIEW CERT
+                    </button>
+                    {viewUrl && (
+                      <a
+                        href={viewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="retro-btn bg-surface px-3 py-1.5 font-arcade text-[11px] text-alabaster"
+                      >
+                        DRIVE ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       {/* Edited Videos Showcase */}
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -286,112 +392,6 @@ export function VideoShowcaseClient({
                           : media.hasSeparatePreview
                             ? "FULL VIDEO ↗"
                             : "OPEN IN DRIVE ↗"}
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* Certificates Vault */}
-      <section className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="font-arcade text-xs text-mint-pop">
-              {"02 // CREDENTIALS & AWARDS"}
-            </p>
-            <h2 className="mt-1 text-2xl font-bold text-alabaster sm:text-3xl">
-              Certificates &amp; Credentials
-            </h2>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter certificates by category"
-            className="flex flex-wrap gap-2"
-          >
-            {CERT_CATEGORIES.map((category) => {
-              const isSelected = selectedCertCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedCertCategory(category)}
-                  className={`border-2 px-3 py-1.5 font-arcade text-[10px] transition-colors sm:text-xs ${
-                    isSelected
-                      ? "border-mint-pop bg-mint-pop text-canvas"
-                      : "border-ink bg-surface text-lavender hover:border-mint-pop/70 hover:text-alabaster"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {filteredCertificates.length === 0 ? (
-          <div className="retro-card p-6 font-mono text-sm text-lavender">
-            {certificates.length === 0
-              ? "Certificates are currently being curated and will be added here soon."
-              : "No certificates listed under this category yet."}
-          </div>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-3">
-            {filteredCertificates.map((cert) => {
-              const hasLiveDrive = Boolean(getDrivePreviewUrl(cert.driveUrl));
-              const viewUrl = getDriveViewUrl(cert.driveUrl);
-
-              return (
-                <article
-                  key={cert.id}
-                  className="retro-card flex flex-col justify-between p-5"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="border border-mint-pop/70 bg-mint-pop/15 px-2 py-0.5 font-arcade text-[10px] text-mint-pop">
-                        {cert.category}
-                      </span>
-                      <span className="font-mono text-xs text-gold-pop">{cert.year}</span>
-                    </div>
-
-                    <h3 className="text-base font-bold text-alabaster sm:text-lg">
-                      {cert.title}
-                    </h3>
-                    <p className="font-mono text-xs text-lavender">{cert.issuer}</p>
-                    <p className="font-mono text-[11px] text-cyan-pop">
-                      {hasLiveDrive ? "● Verified Credential" : "○ Credential Coming Soon"}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2 border-t border-ink pt-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setModalItem({
-                          kind: "certificate",
-                          title: cert.title,
-                          subtitle: `${cert.issuer} · ${cert.year}`,
-                          driveUrl: cert.driveUrl,
-                        })
-                      }
-                      className="retro-btn bg-elevated px-3 py-1.5 font-arcade text-[11px] text-mint-pop"
-                    >
-                      ◈ VIEW CERT
-                    </button>
-                    {viewUrl && (
-                      <a
-                        href={viewUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="retro-btn bg-surface px-3 py-1.5 font-arcade text-[11px] text-alabaster"
-                      >
-                        DRIVE ↗
                       </a>
                     )}
                   </div>
